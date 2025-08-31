@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sparrow — Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-wrap" role="application" aria-label="Sparrow home">
+    <header>
+      <div class="logo-title">
+        <img src="./sparrow_horizontal.jpg" alt="Sparrow" style="height:38px;width:auto;border-radius:6px"/>
+        <div>
+          <div style="font-weight:700">Sparrow</div>
+          <div class="small">Family • Accounts</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="link" href="family.html">Family</a>
+        <a class="link" href="send.html">Send</a>
+        <a class="link" href="restrict.html">Restrict</a>
+      </div>
+    </header>
+
+    <main style="padding:14px">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700">Welcome back</div>
+            <div class="small muted" id="welcomeSub">Manage your family accounts</div>
+          </div>
+          <div>
+            <button id="btnAddChildTop" class="btn-primary">+ Add child</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+          <div class="chip">Cards • Bank-backed</div>
+          <div style="font-size:13px;color:var(--muted)">Wearable roadmap</div>
+        </div>
+      </section>
+
+      <section style="margin-top:12px" id="summarySection">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:700">Your family</div>
+              <div class="small muted">Add children and manage their accounts</div>
+            </div>
+
+            <div style="text-align:right">
+              <div class="small muted">Total balance</div>
+              <div style="font-weight:700" id="totalBalance">Sum 0.00</div>
+            </div>
+          </div>
+
+          <div id="childrenList" style="margin-top:12px"></div>
+          <div style="margin-top:10px" class="action">
+            <button id="viewFamily" class="btn-ghost">Open Family</button>
+            <button id="quickSend" class="btn-ghost">Quick Top-up</button>
+            <button id="viewRestr" class="btn-ghost">Restrictions</button>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:12px">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:700">Recent activity</div>
+            <div class="small muted">Last 5 actions</div>
+          </div>
+          <div id="recentList" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <section style="margin-top:12px">
+        <div class="card">
+          <div style="font-weight:700">Quick tips</div>
+          <ul class="small muted" style="margin-top:8px;line-height:1.5">
+            <li>Use Restrictions to block categories like gaming centers or energy drinks.</li>
+            <li>Add trusted merchants in Allowlist so the card always works there.</li>
+            <li>Use scheduled top-ups as weekly pocket money.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div style="height:18px"></div>
+    </main>
+  </div>
+
+  <div id="childModal" style="display:none;position:fixed;inset:0;background:rgba(3,7,18,0.45);z-index:60;align-items:center;justify-content:center">
+    <div style="width:92%;max-width:420px;background:white;border-radius:12px;padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Add child</div>
+        <button id="closeChildModal" class="btn-ghost">Close</button>
+      </div>
+
+      <div style="margin-top:10px">
+        <label class="small muted">Display name</label>
+        <input id="childName" placeholder="e.g. Child (no personal info)" class="w-full p-3 border rounded mt-1"/>
+        <label class="small muted" style="margin-top:8px;display:block">Age (optional)</label>
+        <input id="childAge" type="number" min="1" class="w-full p-3 border rounded mt-1" placeholder="Age"/>
+        <label class="small muted" style="margin-top:8px;display:block">Emoji</label>
+        <input id="childEmoji" class="w-full p-3 border rounded mt-1" placeholder="e.g. 😎"/>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:flex-end">
+          <button id="saveChild" class="btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

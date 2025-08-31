@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sparrow — Restrictions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application">
+    <header>
+      <div style="display:flex;gap:10px;align-items:center">
+        <img src="./sparrow_horizontal.jpg" alt="Sparrow" style="height:36px;border-radius:6px"/>
+        <div><div style="font-weight:700">Restrictions</div><div class="small">Global categories & per-child overrides</div></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="small" href="family.html">Family</a>
+        <a class="small" href="send.html">Send</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <div class="wrap-flex">
+          <label class="small">Apply to child (optional)</label>
+          <select id="selectChild" class="p-2 border rounded" style="flex:1">
+            <option value="">— global —</option>
+          </select>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Categories</div>
+          <div id="categoriesList" style="margin-top:10px"></div>
+          <div style="margin-top:10px;" class="wrap-flex">
+            <input id="newCatName" class="p-2 border rounded" placeholder="New category (name)" style="flex:1;min-width:100px;"/>
+            <input id="newCatKeywords" class="p-2 border rounded" placeholder="keywords,comma,separated" style="flex:1;min-width:100px;"/>
+            <button id="addCat" class="btn" style="background:#0ea5e9;color:white;border-radius:8px">Add</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Allowlist (trusted merchants)</div>
+          <div style="margin-top:8px;" class="wrap-flex">
+            <input id="allowInput" class="p-2 border rounded" placeholder="merchant name to allow" style="flex:1"/>
+            <button id="addAllow" class="btn" style="background:#22c55e;color:white;border-radius:8px">Add</button>
+          </div>
+          <div id="allowView" style="margin-top:8px" class="small"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-weight:700">Rule tester</div>
+          <div class="small muted" style="margin-top:6px">Type merchant name and test how rules apply for the selected child (or global).</div>
+          <input id="testMerchant" class="p-2 border rounded w-full mt-2" placeholder="e.g., GameZone, Local Cafe"/>
+          <div style="margin-top:8px;" class="wrap-flex">
+            <button id="runTest" class="btn" style="background:#0ea5e9;color:white;border-radius:8px">Test</button>
+            <button id="resetGlobal" class="btn" style="background:#ef4444;color:white;border-radius:8px">Reset defaults</button>
+          </div>
+          <div id="testResult" style="margin-top:8px" class="small muted"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="restrict.js"></script>
+</body>
+</html>

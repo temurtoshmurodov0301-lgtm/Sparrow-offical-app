@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sparrow — Send Money</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application">
+    <header>
+      <div style="display:flex;gap:10px;align-items:center">
+        <img src="./sparrow_horizontal.jpg" alt="Sparrow" style="height:36px;border-radius:6px"/>
+        <div>
+          <div style="font-weight:700">Send money</div>
+          <div class="small">Instant or scheduled top-up</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="small" href="family.html">Family</a>
+        <a class="small" href="restrict.html">Restrict</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="card">
+        <label class="small">Choose child</label>
+        <select id="childSelect" class="w-full p-3 border rounded mt-2"></select>
+
+        <div style="margin-top:10px">
+          <label class="small">Amount</label>
+          <input id="amount" type="number" step="0.01" min="0" class="w-full p-3 border rounded mt-1" placeholder="e.g., 20">
+        </div>
+
+        <div style="margin-top:10px">
+          <label class="small">Merchant (simulate vendor)</label>
+          <input id="merchant" class="w-full p-3 border rounded mt-1" placeholder="e.g., GameZone / SchoolCafe">
+        </div>
+
+        <div style="margin-top:10px">
+          <label class="small">Note (optional)</label>
+          <input id="note" class="w-full p-3 border rounded mt-1" placeholder="Lunch / Taxi">
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center">
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="instant" checked/> Instant</label>
+          <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="notifyChild" checked/> Notify child</label>
+          <div style="flex:1;text-align:right">
+            <div id="rulePreview" class="small muted">Rule: —</div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button id="btnSend" class="btn-primary" style="flex:1">Send now</button>
+          <button id="btnSchedule" class="btn-primary" style="background:#22c55e">Schedule</button>
+        </div>
+
+        <div id="sendStatus" style="margin-top:12px" class="small muted"></div>
+      </div>
+
+      <div class="card" id="previewCard">
+        <div style="font-weight:700">Preview</div>
+        <div id="previewBody" class="small muted" style="margin-top:8px">Enter amount and merchant to preview whether payment will be allowed or declined by current rules.</div>
+      </div>
+
+      <div style="height:18px"></div>
+    </main>
+  </div>
+
+  <script src="send.js"></script>
+</body>
+</html>
